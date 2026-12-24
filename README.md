@@ -4,9 +4,11 @@ Interactive Storytelling Engine
 
 A lightweight, open-source engine for branching, choice-driven stories. You choose a genre, a hero and a setting - the engine generates the opening, offers you choices, and continues the story based on what you picked. The same story seed never has to play out the same way twice.
 
+**Play it live:** https://plot-quest-web.vercel.app - the full game in your browser, no install, no download.
+
 It runs in three ways, and all three work today:
 
-1. **In the browser, from the project itself** - run `python -m story_engine.server` and open `http://127.0.0.1:5000/`. The server serves the project's own web front end (`web/index.html`); pick your options and play. No separate install, no model download.
+1. **In the browser, live or from the project itself** - play instantly at https://plot-quest-web.vercel.app, or run `python -m story_engine.server` and open `http://127.0.0.1:5000/`. The server serves the project's own web front end (`web/index.html`); pick your options and play. No separate install, no model download.
 2. **In Python** - run `main.py` in your terminal and play the same engine from the command line, or call it from your own code.
 3. **Over HTTP** - call the JSON API in `story_engine/server.py` from any app.
 
@@ -27,13 +29,11 @@ It runs in three ways, and all three work today:
 ## Quick start - Python
 
 ```bash
-git clone <repository-url - to be confirmed against the live GitHub repo before publishing>
-cd plotquest
+git clone https://github.com/Shreyas-jdv/Plot-Quest.git
+cd Plot-Quest
 pip install -r requirements.txt
 python main.py
 ```
-
-Note: the original README printed a clone URL under the wrong repo name. This rectified README does not assert a replacement URL until it is verified against the live repository.
 
 Then follow the prompts: choose a genre, name your hero, and pick a number at each choice point.
 
