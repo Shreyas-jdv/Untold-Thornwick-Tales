@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>PlotQuest</title>
+<style>
+  :root{--gold:#d4a94e;--gold2:#a97e2f;--parchment:#f3e7cf;--parchment2:#e9d9b8;--pageink:#33241a;--seal:#9e2b25}
+  *{box-sizing:border-box}
+  body{font-family:Georgia,'Times New Roman',serif;max-width:920px;margin:0 auto;padding:26px 18px 64px;line-height:1.6;color:#f0e4cd;background:#17100a radial-gradient(1200px 500px at 50% -80px,#3a2413,#17100a)}
+  h1{font-family:Georgia,serif;line-height:1.12;letter-spacing:.01em;font-size:2rem;margin:10px 0 6px;color:#f7ecd4}
+  h1 em{color:var(--gold)}
+  p.intro{color:#c2ab8a;max-width:640px}
+  .shelf{padding:12px 14px 0;border-radius:12px 12px 0 0;background:rgba(0,0,0,.3);overflow:hidden;margin-bottom:18px}
+  .spines{display:flex;align-items:flex-end;gap:3px;height:74px}
+  .spine{flex:1;border-radius:3px 3px 0 0;box-shadow:inset -3px 0 5px rgba(0,0,0,.45),inset 3px 0 4px rgba(255,235,190,.14)}
+  .shelfboard{height:12px;border-radius:3px;background:linear-gradient(180deg,#7a5227,#4a2f16 55%,#33200e)}
+  label{font-family:Verdana,sans-serif;font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;display:block;margin:16px 0 7px;color:#e9d9b8}
+  input,select{width:100%;padding:11px;border-radius:10px;border:1px solid #4a3520;font:inherit;background:var(--parchment);color:var(--pageink)}
+  .gbooks{display:flex;align-items:flex-end;gap:10px;padding:0 6px}
+  .gbook{flex:1;max-width:118px;height:104px;border:0;border-radius:5px 8px 3px 3px;cursor:pointer;color:#f7ecd4;font-family:Georgia,serif;font-weight:700;font-size:.84rem;padding:12px 6px;writing-mode:vertical-rl;transform:rotate(180deg);box-shadow:inset -4px 0 7px rgba(0,0,0,.5),inset 4px 0 5px rgba(255,235,190,.16)}
+  .gbook[data-g="Sci-Fi"]{background:linear-gradient(90deg,#123c46,#1d5a68)}
+  .gbook[data-g="Fantasy"]{background:linear-gradient(90deg,#4a1f3d,#6e2f57)}
+  .gbook[data-g="Mystery"]{background:linear-gradient(90deg,#5d1414,#822020)}
+  .gbook[data-g="Adventure"]{background:linear-gradient(90deg,#6e4416,#96651f)}
+  .gbook[aria-pressed="true"]{transform:rotate(180deg) translateY(8px);box-shadow:inset -4px 0 7px rgba(0,0,0,.5),0 0 0 2px var(--gold),0 0 18px rgba(212,169,78,.5)}
+  .gboard{height:12px;border-radius:3px;background:linear-gradient(180deg,#7a5227,#4a2f16 55%,#33200e);margin:0 2px}
+  button.go{background:linear-gradient(180deg,#c97a24,#a3540f);color:#fff7e8;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}
+  button.alt{background:#241812;color:#f0e4cd;border:1px solid #4a3520;border-radius:12px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer}
+  .book{position:relative;background:linear-gradient(90deg,var(--parchment2),var(--parchment) 8%,var(--parchment) 46%,#d9c69c 50%,var(--parchment) 54%,var(--parchment) 92%,var(--parchment2));border-radius:8px 14px 14px 8px;padding:26px 34px 30px;color:var(--pageink);box-shadow:inset 0 0 30px rgba(120,84,30,.25),0 14px 30px rgba(0,0,0,.5);min-height:180px;font-size:1.1rem;line-height:1.75;column-count:2;column-gap:64px;text-align:justify;-webkit-hyphens:auto;hyphens:auto}
+  .book::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:56px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(110,76,28,.15) 30%,rgba(96,64,22,.36) 50%,rgba(110,76,28,.15) 70%,transparent);pointer-events:none}
+  @media(max-width:640px){.book{column-count:1;text-align:left;-webkit-hyphens:none;hyphens:none;padding:22px 20px 26px;background:linear-gradient(180deg,var(--parchment),var(--parchment) 76%,var(--parchment2))}.book::after{display:none}}
+  .book p{margin:0 0 1em}
+  .book .bl{display:block;font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#8a5a17;margin-bottom:2px}
+  .book .opening::first-letter{font-size:2.5em;font-weight:700;float:left;line-height:.85;padding:3px 8px 0 0;color:var(--seal)}
+  .theend{column-span:all;text-align:center;letter-spacing:.28em;font-weight:700;color:#8a5a17}
+  .progressline{display:flex;gap:5px;margin:14px 0 4px}
+  .seg{flex:1;height:9px;border-radius:99px;background:rgba(212,169,78,.2);border:1px solid rgba(212,169,78,.3)}
+  .seg.on{background:linear-gradient(90deg,var(--gold2),var(--gold))}
+  .choiceslabel{font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:16px 0 4px}
+  .choice{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:8px 0;background:linear-gradient(180deg,#fdf6e3,#f1e3c2);border:1px solid #b98f3e;color:#33241a;border-radius:12px;padding:13px 15px;font:inherit;font-weight:700;cursor:pointer}
+  .choice .seal{flex:none;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c0453c,var(--seal) 68%);color:#ffe9d6;font-weight:700;font-size:.82rem;display:flex;align-items:center;justify-content:center}
+  .err{color:#ff9d8a;font-weight:700}
+  #status{color:#c2ab8a;font-size:.92rem}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}@media(max-width:720px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shelf" aria-hidden="true"><div class="spines">
+<span class="spine" style="height:88%;background:#7a2e22"></span><span class="spine" style="height:97%;background:#274d3d"></span><span class="spine" style="height:82%;background:#8a6420"></span><span class="spine" style="height:100%;background:#31456b"></span><span class="spine" style="height:90%;background:#5d2a4a"></span><span class="spine" style="height:78%;background:#96651f"></span><span class="spine" style="height:95%;background:#6e2f57"></span><span class="spine" style="height:85%;background:#1d5a68"></span><span class="spine" style="height:99%;background:#822020"></span><span class="spine" style="height:80%;background:#3f5a2a"></span><span class="spine" style="height:92%;background:#7a4a1e"></span><span class="spine" style="height:87%;background:#4a3620"></span>
+</div><div class="shelfboard"></div></div>
+<h1>Plot<em>Quest</em></h1>
+<p class="intro">Step into the library. Pull a book off the shelf, name your hero, and choose at every turning page - the story branches to an ending shaped by your picks. This page is served by the project's own server - no separate install, no model download.</p>
+<div class="grid">
+  <div>
+    <label>Pull a book off the shelf</label>
+    <div class="gbooks" id="genres"></div>
+    <div class="gboard"></div>
+  </div>
+  <div>
+    <label for="hero">Hero name</label>
+    <input id="hero" value="Dev" maxlength="24"/>
+    <label for="setting">Where the tale unfolds</label>
+    <select id="setting"></select>
+    <label for="tone">The mood of the telling</label>
+    <select id="tone"><option>Hopeful</option><option>Dark</option><option>Funny</option><option>Epic</option></select>
+    <p>
+      <button class="go" id="begin">Open the book</button>
+      <button class="alt" id="restart">Start over</button>
+      <button class="alt" id="download">Keep my story</button>
+    </p>
+    <div class="progressline" aria-hidden="true"><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span></div>
+    <p id="status">No tale opened yet.</p>
+  </div>
+</div>
+<div class="book" id="story" style="margin-top:20px">Your story will appear on these pages.</div>
+<div id="choices"></div>
+<script>
+var SETTINGS={"Sci-Fi":["A drifting space station","A colony ship waking early","A signal station on Europa"],"Fantasy":["A drowned royal library","A forest that moves at night","A dragon-toll mountain pass"],"Mystery":["A locked lighthouse in a storm","A night train with one empty seat","A hotel where room 9 does not exist"],"Adventure":["A map with one island too many","A monsoon port at midnight","A desert crossing with no wells marked"]};
+var ROMAN=["I","II","III"];
+var genre="Sci-Fi", sessionId=null, log=[], beatNo=0, ended=false;
+function el(id){return document.getElementById(id)}
+function hero(){return (el("hero").value||"Dev").trim()||"Dev"}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function fillSettings(){var s=el("setting");s.innerHTML="";SETTINGS[genre].forEach(function(x){var o=document.createElement("option");o.textContent=x;s.appendChild(o)})}
+function buildGenres(){var box=el("genres");box.innerHTML="";Object.keys(SETTINGS).forEach(function(g){var b=document.createElement("button");b.className="gbook";b.setAttribute("data-g",g);b.textContent=g;b.setAttribute("aria-pressed",g===genre?"true":"false");b.onclick=function(){genre=g;buildGenres();fillSettings()};box.appendChild(b)})}
+function render(){el("story").innerHTML=log.map(function(e,i){return "<p"+(i===0?' class="opening"':"")+'><span class="bl">'+esc(e.label)+"</span>"+esc(e.text)+"</p>"}).join("")+(ended?'<p class="theend">- The End -</p>':"");var segs=document.querySelectorAll(".seg");for(var i=0;i<segs.length;i++)segs[i].className="seg"+(sessionId&&i<Math.min(beatNo,5)?" on":"");el("status").textContent=sessionId?("Beat "+Math.min(beatNo,5)+" of 5 - "+genre+" - Hero: "+hero()+(ended?" - Quest complete":"")):"No tale opened yet."}
+function showChoices(list){var box=el("choices");box.innerHTML="";if(!list||!list.length)return;var lab=document.createElement("div");lab.className="choiceslabel";lab.textContent="Choose what happens next";box.appendChild(lab);list.forEach(function(c,i){var b=document.createElement("button");b.className="choice";b.innerHTML='<span class="seal">'+ROMAN[i]+"</span><span></span>";b.querySelector("span:last-child").textContent=c;b.onclick=function(){choose(i)};box.appendChild(b)})}
+function fail(msg){el("status").innerHTML='<span class="err">'+msg+"</span>"}
+async function begin(){
+  log=[];beatNo=1;ended=false;
+  try{
+    var r=await fetch("/api/beat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({genre:genre,hero:hero(),setting:el("setting").value,tone:el("tone").value})});
+    var d=await r.json();
+    if(!r.ok){fail(d.error||"Could not start the story.");return}
+    sessionId=d.session_id;log.push({label:"Chapter I - The Opening",text:d.beat});render();showChoices(d.choices);
+  }catch(e){fail("Could not reach the engine. Start it with: python -m story_engine.server - then reload this page.")}
+}
+async function choose(i){
+  try{
+    var r=await fetch("/api/choose",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({session_id:sessionId,choice_index:i})});
+    var d=await r.json();
+    if(!r.ok){fail(d.error||"That choice did not go through.");return}
+    beatNo+=1;ended=!!d.ended;log.push({label:d.ended?"Final Chapter - The Ending":("Chapter "+["I","II","III","IV","V"][Math.min(beatNo-1,4)]),text:d.beat});render();showChoices(d.ended?[]:d.choices);
+    if(d.ended){el("choices").innerHTML="<p style='color:#c2ab8a'>Quest complete. Start over to walk a different path, or keep the story you just made.</p>"}
+  }catch(e){fail("Could not reach the engine. Is the server still running?")}
+}
+el("begin").onclick=begin;
+el("restart").onclick=function(){sessionId=null;log=[];beatNo=0;ended=false;el("story").textContent="Your story will appear on these pages.";el("choices").innerHTML="";render()};
+el("download").onclick=function(){if(!log.length){fail("Open a book and start a story first, then keep it.");return}var txt="PLOTQUEST\nGenre: "+genre+" | Tone: "+el("tone").value+" | Hero: "+hero()+" | Setting: "+el("setting").value+"\n\n"+log.map(function(e){return e.label+"\n"+e.text}).join("\n\n");var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));a.download=hero().toLowerCase().replace(/\s+/g,"-")+"-story.txt";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},400)};
+buildGenres();fillSettings();
+</script>
+</body>
+</html>

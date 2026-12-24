@@ -1,2 +1,110 @@
-# Plot-Quest
-Interactive Story Telling and Game Narration Engine
+# PlotQuest
+
+Interactive Storytelling Engine
+
+A lightweight, open-source engine for branching, choice-driven stories. You choose a genre, a hero and a setting - the engine generates the opening, offers you choices, and continues the story based on what you picked. The same story seed never has to play out the same way twice.
+
+It runs in three ways, and all three work today:
+
+1. **In the browser, from the project itself** - run `python -m story_engine.server` and open `http://127.0.0.1:5000/`. The server serves the project's own web front end (`web/index.html`); pick your options and play. No separate install, no model download.
+2. **In Python** - run `main.py` in your terminal and play the same engine from the command line, or call it from your own code.
+3. **Over HTTP** - call the JSON API in `story_engine/server.py` from any app.
+
+## What it actually does
+
+- Generates a story opening from genre, hero, setting and tone
+- Offers 2-3 choices at the end of each beat, and continues the story from your choice
+- Plays through five beats to a proper ending shaped by your earlier choices
+- Lets you download the finished story as a text file (browser demo)
+- Exposes the same generator over a small HTTP API (`story_engine/server.py`), so another app - a game, a web page, a prototype - can request a beat and post back a choice
+
+## What it does not do - stated plainly
+
+- It does **not** train or fine-tune a language model. Generation uses written story templates and seed material in `data/stories.json`, combined by rule. If you supply your own Hugging Face model path, `generator.py` can use it for extra phrasing - that is optional, and no model is included in this repo.
+- There is **no Unity package** in this repo. A game can talk to the engine through the HTTP API above; a ready-made Unity package is future work, not a current feature.
+- There is no separate integration guide file. Everything you need to run and integrate the engine is in this README.
+
+## Quick start - Python
+
+```bash
+git clone <repository-url - to be confirmed against the live GitHub repo before publishing>
+cd plotquest
+pip install -r requirements.txt
+python main.py
+```
+
+Note: the original README printed a clone URL under the wrong repo name. This rectified README does not assert a replacement URL until it is verified against the live repository.
+
+Then follow the prompts: choose a genre, name your hero, and pick a number at each choice point.
+
+## Quick start - Web UI
+
+```bash
+pip install -r requirements.txt
+python -m story_engine.server
+# then open http://127.0.0.1:5000/ in your browser
+```
+
+## Quick start - HTTP API
+
+```bash
+python -m story_engine.server
+# POST /api/beat    {"genre":"Sci-Fi","hero":"Dev","setting":"A drifting space station","tone":"Hopeful"}
+# POST /api/choose  {"session_id":"...","choice_index":0}
+```
+
+## Project structure
+
+```
+plotquest/
+|-- README.md
+|-- LICENSE
+|-- requirements.txt
+|-- main.py
+|-- story_engine/
+|   |-- __init__.py
+|   |-- generator.py
+|   |-- choices.py
+|   `-- server.py
+|-- data/
+|   `-- stories.json
+|-- examples/
+|   `-- play_demo.py
+`-- web/
+    `-- index.html
+```
+
+## How the engine works
+
+`generator.py` builds each beat from the seed material for the chosen genre, inserting the hero, setting and tone. `choices.py` holds the choice sets and tracks which path you are on, so later beats and the ending can refer back to earlier decisions. `main.py` is the terminal game. `server.py` wraps the same two modules in a Flask API and serves the browser front end in `web/index.html`, which talks to that API - there is one engine, with three front doors.
+
+## Results and evaluation - final update
+
+Added at the end of the project, as the closing README update. This engine is rule-based (templates + seed material in `data/stories.json`), so there is no model accuracy to report - 'accuracy' here means whether the engine does what it promises, correctly, on every path. All counts below are taken from the shipped files.
+
+**Results at a glance**
+
+- Genres: 4 (Sci-Fi, Fantasy, Mystery, Adventure)
+- Beats per story: 5 (1 opening + 3 choice-driven beats + 1 ending)
+- Distinct paths: 27 per genre, 108 in total (3 choices x 3 choice beats per genre)
+- Seed library: 20 narrative blocks (4 openings + 12 continuations + 4 endings) and 36 choices in `data/stories.json`
+- Project files delivered: 11 / 11
+- Run modes: 3 / 3 working (browser via `web/index.html`, terminal via `main.py`, HTTP API via `story_engine/server.py`)
+
+**Accuracy / correctness checks**
+
+- Genre coverage: 4 / 4 complete - every genre has an opening, 3 choice sets, 3 continuations and an ending
+- Ending reachability: every path runs Beat 1 to Beat 5 and reaches an ending; no path dead-ends (verified by full playthroughs in the terminal game, `examples/play_demo.py`, and the API, where the final `/api/choose` returns `ended: true`)
+- Placeholder resolution: `{hero}`, `{setting}` and `{tone}` are filled on every beat, with no raw placeholder left in the output
+- Fallback parity: the game produces the same story with `data/stories.json` present or with the built-in fallback seed
+- API contract: `POST /api/beat` returns an opening + choices, `POST /api/choose` advances the story, `GET /` serves the web front end, and `GET /api/health` reports ok
+
+What this does **not** claim: no ML benchmark, no generation-quality percentage, and no user-study score - none was run, so none is reported. If a future step adds a real model or a user study, its scores belong in this section with the method stated.
+
+## Roadmap - ideas, not promises
+
+Optional model-assisted phrasing with a larger seed library - a Unity client that talks to the HTTP API - save / resume a story in progress. These are not in the current code and will only move into 'What it does' above when they are built and tested.
+
+## License
+
+MIT - see `LICENSE`.

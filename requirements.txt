@@ -1,0 +1,21 @@
+# PlotQuest - Python dependencies
+# Python 3.10 or newer required.
+#
+# Install:
+#   pip install -r requirements.txt
+#
+# What needs what:
+# - Terminal game (main.py) and the engine core
+#   (story_engine/generator.py, story_engine/choices.py)
+#   use only the Python standard library - no install needed for them alone.
+# - HTTP API (story_engine/server.py) needs Flask, below.
+
+# --- Core: HTTP API ---
+Flask>=3.0,<4.0
+
+# --- Optional: model-assisted phrasing ---
+# Only needed if you pass your own Hugging Face model path to
+# generator.py. No model is bundled with this repo.
+# Uncomment both lines together to use it:
+# transformers>=4.40
+# torch>=2.0
