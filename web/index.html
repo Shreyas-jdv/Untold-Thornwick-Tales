@@ -29,6 +29,7 @@
   .gbooks{display:flex;flex-direction:column;gap:10px;padding:0 2px}
   .grow{display:flex;gap:10px;justify-content:center}
   .shelfcell{grid-column:1/-1}
+  .shelflabel{text-align:center}
   .gbook{flex:1 1 0;max-width:225px;height:360px;border:0;border-radius:5px 8px 3px 3px;cursor:pointer;color:#f7ecd4;font-family:Georgia,serif;font-weight:700;font-size:.88rem;line-height:1.6;padding:16px 12px;writing-mode:vertical-rl;transform:rotate(180deg);overflow:hidden;position:relative;box-shadow:inset -4px 0 7px rgba(0,0,0,.5),inset 4px 0 5px rgba(255,235,190,.16)}
   .gbook::before{content:"";position:absolute;left:10px;right:10px;top:12px;height:2px;background:rgba(212,169,78,.6);box-shadow:0 5px 0 rgba(212,169,78,.35)}
   .gbook::after{content:"";position:absolute;left:10px;right:10px;bottom:12px;height:2px;background:rgba(212,169,78,.6);box-shadow:0 -5px 0 rgba(212,169,78,.35)}
@@ -72,7 +73,7 @@
 </header>
 <div class="grid">
   <div class="shelfcell">
-    <label>The seven books - pull one off the shelf</label>
+    <label class="shelflabel">Pull one off the shelf</label>
     <div class="gbooks" id="genres"></div>
     <p class="shelfnote">Book One, the emerald letter. Book Two, the flying car. Book Three, the escaped prisoner. Book Four, the tournament. Book Five, the secret order. Book Six, the potions book. Book Seven, the hunt and the final battle. Every book opens a different Thornwick tale.</p>
   </div>
