@@ -1,4 +1,4 @@
-"""PlotQuest package.
+"""Untold Thornwick Tales package.
 
 One engine, three front doors: main.py (the terminal game),
 story_engine/server.py (the HTTP API) and web/index.html (the

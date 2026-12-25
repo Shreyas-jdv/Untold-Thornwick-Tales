@@ -1,4 +1,4 @@
-"""Vercel serverless entry point for PlotQuest.
+"""Vercel serverless entry point for Untold Thornwick Tales.
 
 Vercel runs this file as a Python function. It simply exposes the
 existing Flask app from story_engine.server, so the deployed site

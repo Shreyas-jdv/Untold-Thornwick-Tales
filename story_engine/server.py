@@ -1,4 +1,4 @@
-"""HTTP API + web front end for PlotQuest (Flask).
+"""HTTP API + web front end for Untold Thornwick Tales (Flask).
 
 Run:
     python -m story_engine.server

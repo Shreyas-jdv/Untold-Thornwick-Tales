@@ -1,4 +1,4 @@
-# PlotQuest - Python dependencies
+# Untold Thornwick Tales - Python dependencies
 # Python 3.10 or newer required.
 #
 # Install:

@@ -1,4 +1,4 @@
-"""Choice sets and path tracking for PlotQuest.
+"""Choice sets and path tracking for Untold Thornwick Tales.
 
 Choices live here, separate from text generation, exactly as the
 README describes: generator.py builds the beats, choices.py

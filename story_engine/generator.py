@@ -1,4 +1,4 @@
-"""Story beat generator for PlotQuest.
+"""Story beat generator for Untold Thornwick Tales.
 
 Templates + seed material, combined by rule. No model is bundled.
 

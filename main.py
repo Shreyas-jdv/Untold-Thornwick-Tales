@@ -1,4 +1,4 @@
-"""PlotQuest - terminal entry point.
+"""Untold Thornwick Tales - terminal entry point.
 
 Run:
     python main.py
@@ -15,7 +15,7 @@ from story_engine.generator import generate_ending, generate_next_beat, generate
 from story_engine.choices import get_choices
 
 GENRES = ["Sci-Fi", "Fantasy", "Mystery", "Adventure", "Castle Mystery", "Forbidden Forest", "Potions & Charms", "Tournament Trials"]
-TONES = ["Hopeful", "Dark", "Funny", "Epic"]
+TONES = ["Hopeful", "Mischievous", "Cosy", "Dark", "Spine-Chilling", "Funny", "Whimsical", "Mysterious", "Epic", "Grim", "Heartbreaking", "Triumphant"]
 DEFAULT_SETTINGS = {
     "Sci-Fi": "A drifting space station",
     "Fantasy": "A drowned royal library",
@@ -60,7 +60,7 @@ def _ask_choice(choices):
 
 
 def main():
-    print("PlotQuest")
+    print("Untold Thornwick Tales")
     print("One engine, three front doors - this is the terminal door.\n")
 
     genre = _ask_from_list("Genre", GENRES, "Sci-Fi")

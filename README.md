@@ -1,8 +1,8 @@
-# PlotQuest
+# Untold Thornwick Tales
 
 Interactive Storytelling Engine
 
-A lightweight, open-source engine for branching, choice-driven stories. You choose a genre, a hero and a setting - the engine generates the opening, offers you choices, and continues the story based on what you picked. The same story seed never has to play out the same way twice.
+A lightweight, open-source engine for branching, choice-driven stories - and, since Step 10, a complete Harry Potter 'What If' storytelling prototype: an unofficial, fan-made engine for asking what if it had been you - in the cupboard under the stairs, in the flying car, in the champions' tent, at the final battle. You choose a genre, a hero, one of eight openings (one evoking each of the eight films) and one of twelve moods of telling - the engine generates the opening, offers you choices, and continues the story based on what you picked. All story text is original writing that evokes the books; nothing is copied from them. The same story seed never has to play out the same way twice.
 
 It runs in three ways, and all three work today:
 
@@ -28,7 +28,7 @@ It runs in three ways, and all three work today:
 
 ```bash
 git clone <repository-url - to be confirmed against the live GitHub repo before publishing>
-cd plotquest
+cd untold-thornwick-tales
 pip install -r requirements.txt
 python main.py
 ```
@@ -56,7 +56,7 @@ python -m story_engine.server
 ## Project structure
 
 ```
-plotquest/
+untold-thornwick-tales/
 |-- README.md
 |-- LICENSE
 |-- requirements.txt
@@ -107,6 +107,10 @@ What this does **not** claim: no ML benchmark, no generation-quality percentage,
 Step 9 refined the genre shelf and the choice prompts, in the Space first, for review before any GitHub push. The library now has two shelves: Classic Tales (the original four genres, with sharper, more specific choice wording) and Wizarding School (four new, original, fan-inspired tales). The wizarding tales are not retellings and use no copied characters, logos or artwork - they share an original world, Thornwick Castle, with a recurring cast (Mira, Bram the keeper, Professor Alden) and a through-line object, the brass key.
 
 The bigger change is coherence. Earlier, the middle beat of the browser game was picked at random, so it could ignore the choice the player just made and feel disconnected. Now each choice option maps to its own consequence beat, in the browser game and in `data/stories.json`, and endings pay off the path taken. Continuations are written as modular episodes in the same world with the same cast, so they form a sensible story even when a different path rearranges them.
+
+## The What If re-theme - Step 10 update
+
+Step 10 reframed Untold Thornwick Tales as a complete Harry Potter What If prototype and re-themed the page and the browser game in the wizarding style: new artwork (floating-candle castle library, spellbook and wand, Thornwick Castle poster, potions classroom), a wand-and-sparks icon, and the Wizarding School shelf first. 'Where the tale unfolds' now offers eight openings shared by every genre - one evoking each of the eight films: the cupboard under the stairs, the flying car, the escaped prisoner, the school tournament, the secret order, the half-blood's potions book, the hunt, and the final battle. 'Mood of the telling' now offers twelve moods: Hopeful, Mischievous, Cosy, Dark, Spine-Chilling, Funny, Whimsical, Mysterious, Epic, Grim, Heartbreaking, Triumphant.
 
 ## Roadmap - ideas, not promises
 
