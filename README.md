@@ -2,6 +2,8 @@
 
 Interactive Storytelling Engine
 
+**Live demo:** https://untold-thornwick-tales.vercel.app - try it in the browser, no install needed.
+
 A lightweight, open-source engine for branching, choice-driven stories - and, since Step 10, a complete Harry Potter 'What If' storytelling prototype: an unofficial, fan-made engine for asking what if it had been you - in the cupboard under the stairs, in the flying car, in the champions' tent, at the final battle. You choose a genre, a hero, one of eight openings (one evoking each of the eight films) and one of twelve moods of telling - the engine generates the opening, offers you choices, and continues the story based on what you picked. All story text is original writing that evokes the books; nothing is copied from them. The same story seed never has to play out the same way twice.
 
 It runs in three ways, and all three work today:
