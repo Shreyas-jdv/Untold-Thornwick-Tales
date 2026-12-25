@@ -1,12 +1,12 @@
 # Untold Thornwick Tales
 
-![Thornwick Castle by the lake under a full moon, the Untold Thornwick Tales poster](web/assets/castle-poster.webp)
+<p align="center"><img src="web/assets/castle-poster.webp" alt="Thornwick Castle by the lake under a full moon, the Untold Thornwick Tales poster" width="94%"/></p>
 
 # Interactive Storytelling Engine
 
 - **Live demo:** https://untold-thornwick-tales.vercel.app (try it in the browser, no install needed)
 
-A lightweight, open-source engine for branching, choice-driven stories, and since Step 10, a complete Harry Potter 'What If' storytelling prototype: an unofficial, fan-made engine for asking what if it had been you: in the cupboard under the stairs, in the flying car, in the champions' tent, at the final battle. You choose a genre, a hero, one of eight openings (one evoking each of the eight films) and one of twelve moods of telling. The engine generates the opening, offers you choices, and continues the story based on what you picked. All story text is original writing that evokes the books; nothing is copied from them. The same story seed never has to play out the same way twice.
+A lightweight, open-source engine for branching, choice-driven stories, and since Step 10, a complete Harry Potter 'What If' storytelling prototype: an unofficial, fan-made engine for asking what if it had been you: in the cupboard under the stairs, in the flying car, in the champions' tent, at the final battle. You pull one of the seven books off the shelf, choose a character (Harry, Hermione or Ron), pick one of that book's three scenes and one of ten moods of telling. The engine generates the opening, offers you choices, and continues the story based on what you picked. All story text is original writing that evokes the books; nothing is copied from them. The same story seed never has to play out the same way twice.
 
 It runs in three ways, and all three work today:
 
@@ -16,7 +16,7 @@ It runs in three ways, and all three work today:
 
 ## What it actually does
 
-- Generates a story opening from genre, hero, setting and tone
+- Generates a story opening from a book, a character, one of the book's three scenes and a mood
 - Offers 2-3 choices at the end of each beat, and continues the story from your choice
 - Plays through five beats to a proper ending shaped by your earlier choices
 - Lets you download the finished story as a text file (browser demo)
@@ -39,7 +39,7 @@ python main.py
 
 Note: the original README printed a clone URL under the wrong repo name. This rectified README does not assert a replacement URL until it is verified against the live repository.
 
-Then follow the prompts: choose a genre, name your hero, and pick a number at each choice point.
+Then follow the prompts: pick a book, choose a character and a scene, and pick a number at each choice point.
 
 ## Quick start: Web UI
 
@@ -53,7 +53,7 @@ python -m story_engine.server
 
 ```bash
 python -m story_engine.server
-# POST /api/beat    {"genre":"Sci-Fi","hero":"Dev","setting":"A drifting space station","tone":"Hopeful"}
+# POST /api/beat    {"book":"Harry Potter and the Philosopher's Stone","character":"Harry","scene":"A cupboard under the stairs in a perfectly ordinary house, where a letter addressed in emerald ink has just slid through the letterbox","mood":"Hopeful"}
 # POST /api/choose  {"session_id":"...","choice_index":0}
 ```
 
@@ -67,6 +67,7 @@ untold-thornwick-tales/
 |-- main.py
 |-- story_engine/
 |   |-- __init__.py
+|   |-- catalog.py
 |   |-- generator.py
 |   |-- choices.py
 |   `-- server.py
@@ -88,16 +89,16 @@ Added at the end of the project, as the closing README update. This engine is ru
 
 **Results at a glance**
 
-- Genres: 8, on two shelves: Classic Tales (Sci-Fi, Fantasy, Mystery, Adventure) and Wizarding School (Castle Mystery, Forbidden Forest, Potions & Charms, Tournament Trials)
+- Books: 7 on the shelf, one for each part of the saga, each opening its own tale, with 21 scenes (three per book), 3 characters and 10 moods, all defined in story_engine/catalog.py
 - Beats per story: 5 (1 opening + 3 choice-driven beats + 1 ending)
-- Distinct paths: 27 per genre, 216 in total (3 choices x 3 choice beats per genre)
+- Distinct paths: 27 per book, 189 in total (3 choices x 3 choice beats per book)
 - Seed library: 40 narrative blocks (8 openings + 24 continuations + 8 endings) and 72 choices in `data/stories.json`
 - Project files delivered: 11 / 11
 - Run modes: 3 / 3 working (browser via `web/index.html`, terminal via `main.py`, HTTP API via `story_engine/server.py`)
 
 **Accuracy / correctness checks**
 
-- Genre coverage: 8 / 8 complete. Every genre has an opening, 3 choice sets, 3 continuations and an ending
+- Book coverage: 7 / 7 complete. Every book has an opening, 3 choice sets, 3 continuations and an ending
 - Coherence (Step 9): every first-choice option has its own written consequence beat, and the game selects that consequence, never a random beat, so the chapter after a choice always follows from the choice. The four Wizarding School tales also share one world (Thornwick Castle), one cast (Mira, Bram the keeper, Professor Alden) and one through-line object (a brass key that fits no known door), and each continuation is written as a self-contained episode in that world, so beats stay sensible in any order the branching takes them
 - Ending reachability: every path runs Beat 1 to Beat 5 and reaches an ending; no path dead-ends (verified by full playthroughs in the terminal game, `examples/play_demo.py`, and the API, where the final `/api/choose` returns `ended: true`)
 - Placeholder resolution: `{hero}`, `{setting}` and `{tone}` are filled on every beat, with no raw placeholder left in the output
