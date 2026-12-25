@@ -9,14 +9,26 @@ clones the repo gets the game in their browser, not just a
 terminal. The front end talks to the JSON API below; there is
 one engine underneath all three front doors.
 
+The API speaks the same language as the page, and the values
+come from story_engine/catalog.py, the single source of truth:
+seven books, three scenes per book, three characters (Harry,
+Hermione, Ron) and ten moods. Older field names (genre, hero,
+setting, tone) are still accepted and normalised to the same
+values, but a value the page could never send is rejected.
+
 Endpoints:
     GET  /            -> web/index.html (the browser game)
     GET  /api/health  -> {"status": "ok"}
-    POST /api/beat    {"genre": "Sci-Fi", "hero": "Dev",
-                       "setting": "A drifting space station",
-                       "tone": "Hopeful"}
+    GET  /api/catalog -> {"books": [...], "scenes": {...},
+                          "characters": [...], "moods": [...]}
+    POST /api/beat    {"book": "Harry Potter and the Philosopher's Stone",
+                       "character": "Harry",
+                       "scene": "A cupboard under the stairs in a perfectly ordinary house, where a letter addressed in emerald ink has just slid through the letterbox",
+                       "mood": "Hopeful"}
                       -> {"session_id": "...", "beat": "...",
-                          "choices": [...]}
+                          "choices": [...], "book": "...",
+                          "character": "...", "scene": "...",
+                          "mood": "..."}
     POST /api/choose  {"session_id": "...", "choice_index": 0}
                       -> {"beat": "...", "choices": [...]} or,
                           on the last beat, {"beat": "...",
@@ -29,6 +41,7 @@ import uuid
 
 from flask import Flask, Response, jsonify, request
 
+from .catalog import BOOKS, CHARACTERS, GENRE_TO_BOOK, MOODS, SCENES, resolve_genre
 from .choices import get_choices
 from .generator import generate_ending, generate_next_beat, generate_opening
 
@@ -50,23 +63,49 @@ def health():
     return jsonify(status="ok")
 
 
+@app.get("/api/catalog")
+def catalog():
+    return jsonify(books=BOOKS, scenes=SCENES, characters=CHARACTERS, moods=MOODS)
+
+
 @app.post("/api/beat")
 def beat():
     data = request.get_json(silent=True) or {}
-    genre = data.get("genre")
-    hero = (data.get("hero") or "Dev").strip() or "Dev"
-    setting = data.get("setting")
-    tone = data.get("tone", "Hopeful")
-    if not genre or not setting:
-        return jsonify(error="genre and setting are required"), 400
+
+    raw_book = data.get("book") or data.get("genre")
+    if not raw_book:
+        return jsonify(error="book is required - choose one of: " + ", ".join(BOOKS)), 400
     try:
-        text = generate_opening(genre, hero, setting, tone)
+        genre = resolve_genre(raw_book)
+    except ValueError as exc:
+        return jsonify(error=str(exc)), 400
+    book = GENRE_TO_BOOK[genre]
+
+    character = data.get("character") or data.get("hero") or "Harry"
+    character = str(character).strip()
+    if character not in CHARACTERS:
+        return jsonify(error="character must be one of: " + ", ".join(CHARACTERS)), 400
+
+    setting = data.get("scene") or data.get("setting")
+    if not setting:
+        return jsonify(error="scene is required - choose one of the three scenes for " + book), 400
+    if setting not in SCENES[book]:
+        return jsonify(error="scene must be one of the three scenes for " + book + ": " + " | ".join(SCENES[book])), 400
+
+    tone = data.get("mood") or data.get("tone") or "Hopeful"
+    if tone not in MOODS:
+        return jsonify(error="mood must be one of: " + ", ".join(MOODS)), 400
+
+    try:
+        text = generate_opening(genre, character, setting, tone)
         choices = get_choices(genre, beat_index=0)
     except ValueError as exc:
         return jsonify(error=str(exc)), 400
     session_id = uuid.uuid4().hex
-    SESSIONS[session_id] = {"genre": genre, "hero": hero, "setting": setting, "tone": tone, "beat_index": 0, "path": []}
-    return jsonify(session_id=session_id, beat=text, choices=choices)
+    SESSIONS[session_id] = {"genre": genre, "book": book, "hero": character, "setting": setting, "tone": tone, "beat_index": 0, "path": []}
+    return jsonify(session_id=session_id, beat=text, choices=choices,
+                   book=book, character=character, scene=setting, mood=tone,
+                   genre=genre, hero=character, setting=setting, tone=tone)
 
 
 @app.post("/api/choose")
