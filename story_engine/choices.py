@@ -11,6 +11,8 @@ Data source, in order:
 import json
 import pathlib
 
+from .catalog import resolve_genre
+
 DATA = pathlib.Path(__file__).resolve().parent.parent / "data" / "stories.json"
 
 _FALLBACK_CHOICES = {
@@ -42,6 +44,7 @@ _FALLBACK_CHOICES = {
 
 
 def _load_choices(genre):
+    genre = resolve_genre(genre)
     if DATA.exists():
         data = json.loads(DATA.read_text(encoding="utf-8"))
         if genre in data and data[genre].get("choices"):

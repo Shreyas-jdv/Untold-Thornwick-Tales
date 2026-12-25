@@ -15,6 +15,8 @@ README section 'What it does not do'.
 import json
 import pathlib
 
+from .catalog import resolve_genre
+
 DATA = pathlib.Path(__file__).resolve().parent.parent / "data" / "stories.json"
 
 _FALLBACK = {
@@ -78,6 +80,10 @@ _FALLBACK = {
 
 
 def _load_genre(genre):
+    # Callers name a book (the web page, the API, the terminal);
+    # the seed library is keyed by the internal tale name, and
+    # the catalog resolves one to the other.
+    genre = resolve_genre(genre)
     if DATA.exists():
         data = json.loads(DATA.read_text(encoding="utf-8"))
         if genre in data:
