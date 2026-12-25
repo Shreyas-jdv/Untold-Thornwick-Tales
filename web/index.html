@@ -37,6 +37,10 @@
   .gbook[data-g="Fantasy"]{background:linear-gradient(90deg,#4a1f3d,#6e2f57)}
   .gbook[data-g="Mystery"]{background:linear-gradient(90deg,#5d1414,#822020)}
   .gbook[data-g="Adventure"]{background:linear-gradient(90deg,#6e4416,#96651f)}
+  .gbook[data-g="Castle Mystery"]{background:linear-gradient(90deg,#2e1a4d,#4b2a7a)}
+  .gbook[data-g="Forbidden Forest"]{background:linear-gradient(90deg,#14351f,#245c33)}
+  .gbook[data-g="Potions & Charms"]{background:linear-gradient(90deg,#0f3d3a,#177367)}
+  .gbook[data-g="Tournament Trials"]{background:linear-gradient(90deg,#6e1423,#9e2b25)}
   .gbook[aria-pressed="true"]{transform:rotate(180deg) translateY(8px);box-shadow:inset -4px 0 7px rgba(0,0,0,.5),0 0 0 2px var(--gold),0 0 18px rgba(212,169,78,.5)}
   .gboard{height:12px;border-radius:3px;background:linear-gradient(180deg,#7a5227,#4a2f16 55%,#33200e);margin:0 2px}
   button.go{background:linear-gradient(180deg,#c97a24,#a3540f);color:#fff7e8;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}
@@ -68,7 +72,7 @@
 <h1>Plot<em>Quest</em></h1>
 <p class="lede">Step into the library. Every tale on these shelves is one you steer - pick a genre, name your hero, and choose at every turning page. Five chapters, three choices deep, and an ending shaped by the path you took.</p>
 <div class="quest" aria-label="How the quest works">
-  <div class="qstep"><span class="qnum">1</span><div><b>Choose your tale</b><span>4 genres on the shelf</span></div></div>
+  <div class="qstep"><span class="qnum">1</span><div><b>Choose your tale</b><span>8 genres on two shelves</span></div></div>
   <div class="qstep"><span class="qnum">2</span><div><b>Turn five chapters</b><span>An opening, twists, an ending</span></div></div>
   <div class="qstep"><span class="qnum">3</span><div><b>Decide the turns</b><span>27 paths in every genre</span></div></div>
   <div class="qstep"><span class="qnum">4</span><div><b>Keep your story</b><span>Download it as a keepsake</span></div></div>
@@ -106,7 +110,7 @@
 <div id="choices"></div>
 </div>
 <script>
-var SETTINGS={"Sci-Fi":["A drifting space station","A colony ship waking early","A signal station on Europa"],"Fantasy":["A drowned royal library","A forest that moves at night","A dragon-toll mountain pass"],"Mystery":["A locked lighthouse in a storm","A night train with one empty seat","A hotel where room 9 does not exist"],"Adventure":["A map with one island too many","A monsoon port at midnight","A desert crossing with no wells marked"]};
+var SETTINGS={"Sci-Fi": ["A drifting space station", "A colony ship waking early", "A signal station on Europa"], "Fantasy": ["A drowned royal library", "A forest that moves at night", "A dragon-toll mountain pass"], "Mystery": ["A locked lighthouse in a storm", "A night train with one empty seat", "A hotel where room 9 does not exist"], "Adventure": ["A map with one island too many", "A monsoon port at midnight", "A desert crossing with no wells marked"], "Castle Mystery": ["Thornwick Castle, by the moving staircase", "Thornwick Castle, in the portrait corridor", "Thornwick Castle, outside the locked library wing"], "Forbidden Forest": ["The edge of the Forbidden Forest", "A clearing where the centaurs gather", "A moonlit grove in the Forbidden Forest"], "Potions & Charms": ["The dungeon potions classroom, after hours", "The storeroom of labelled jars", "The greenhouse of whispering seedlings"], "Tournament Trials": ["The great hall at breakfast", "The lake shore at dawn", "The maze entrance at dusk"]};
 var ROMAN=["I","II","III"];
 var genre="Sci-Fi", sessionId=null, log=[], beatNo=0, ended=false;
 function el(id){return document.getElementById(id)}

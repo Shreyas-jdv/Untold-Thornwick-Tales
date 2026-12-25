@@ -4,11 +4,9 @@ Interactive Storytelling Engine
 
 A lightweight, open-source engine for branching, choice-driven stories. You choose a genre, a hero and a setting - the engine generates the opening, offers you choices, and continues the story based on what you picked. The same story seed never has to play out the same way twice.
 
-**Play it live:** https://plot-quest-web.vercel.app - the full game in your browser, no install, no download.
-
 It runs in three ways, and all three work today:
 
-1. **In the browser, live or from the project itself** - play instantly at https://plot-quest-web.vercel.app, or run `python -m story_engine.server` and open `http://127.0.0.1:5000/`. The server serves the project's own web front end (`web/index.html`); pick your options and play. No separate install, no model download.
+1. **In the browser, from the project itself** - run `python -m story_engine.server` and open `http://127.0.0.1:5000/`. The server serves the project's own web front end (`web/index.html`); pick your options and play. No separate install, no model download.
 2. **In Python** - run `main.py` in your terminal and play the same engine from the command line, or call it from your own code.
 3. **Over HTTP** - call the JSON API in `story_engine/server.py` from any app.
 
@@ -29,11 +27,13 @@ It runs in three ways, and all three work today:
 ## Quick start - Python
 
 ```bash
-git clone https://github.com/Shreyas-jdv/Plot-Quest.git
-cd Plot-Quest
+git clone <repository-url - to be confirmed against the live GitHub repo before publishing>
+cd plotquest
 pip install -r requirements.txt
 python main.py
 ```
+
+Note: the original README printed a clone URL under the wrong repo name. This rectified README does not assert a replacement URL until it is verified against the live repository.
 
 Then follow the prompts: choose a genre, name your hero, and pick a number at each choice point.
 
@@ -84,22 +84,29 @@ Added at the end of the project, as the closing README update. This engine is ru
 
 **Results at a glance**
 
-- Genres: 4 (Sci-Fi, Fantasy, Mystery, Adventure)
+- Genres: 8, on two shelves - Classic Tales (Sci-Fi, Fantasy, Mystery, Adventure) and Wizarding School (Castle Mystery, Forbidden Forest, Potions & Charms, Tournament Trials)
 - Beats per story: 5 (1 opening + 3 choice-driven beats + 1 ending)
-- Distinct paths: 27 per genre, 108 in total (3 choices x 3 choice beats per genre)
-- Seed library: 20 narrative blocks (4 openings + 12 continuations + 4 endings) and 36 choices in `data/stories.json`
+- Distinct paths: 27 per genre, 216 in total (3 choices x 3 choice beats per genre)
+- Seed library: 40 narrative blocks (8 openings + 24 continuations + 8 endings) and 72 choices in `data/stories.json`
 - Project files delivered: 11 / 11
 - Run modes: 3 / 3 working (browser via `web/index.html`, terminal via `main.py`, HTTP API via `story_engine/server.py`)
 
 **Accuracy / correctness checks**
 
-- Genre coverage: 4 / 4 complete - every genre has an opening, 3 choice sets, 3 continuations and an ending
+- Genre coverage: 8 / 8 complete - every genre has an opening, 3 choice sets, 3 continuations and an ending
+- Coherence (Step 9): every first-choice option has its own written consequence beat, and the game selects that consequence - never a random beat - so the chapter after a choice always follows from the choice. The four Wizarding School tales also share one world (Thornwick Castle), one cast (Mira, Bram the keeper, Professor Alden) and one through-line object (a brass key that fits no known door), and each continuation is written as a self-contained episode in that world, so beats stay sensible in any order the branching takes them
 - Ending reachability: every path runs Beat 1 to Beat 5 and reaches an ending; no path dead-ends (verified by full playthroughs in the terminal game, `examples/play_demo.py`, and the API, where the final `/api/choose` returns `ended: true`)
 - Placeholder resolution: `{hero}`, `{setting}` and `{tone}` are filled on every beat, with no raw placeholder left in the output
 - Fallback parity: the game produces the same story with `data/stories.json` present or with the built-in fallback seed
 - API contract: `POST /api/beat` returns an opening + choices, `POST /api/choose` advances the story, `GET /` serves the web front end, and `GET /api/health` reports ok
 
 What this does **not** claim: no ML benchmark, no generation-quality percentage, and no user-study score - none was run, so none is reported. If a future step adds a real model or a user study, its scores belong in this section with the method stated.
+
+## The Wizarding School shelf and coherence - Step 9 update
+
+Step 9 refined the genre shelf and the choice prompts, in the Space first, for review before any GitHub push. The library now has two shelves: Classic Tales (the original four genres, with sharper, more specific choice wording) and Wizarding School (four new, original, fan-inspired tales). The wizarding tales are not retellings and use no copied characters, logos or artwork - they share an original world, Thornwick Castle, with a recurring cast (Mira, Bram the keeper, Professor Alden) and a through-line object, the brass key.
+
+The bigger change is coherence. Earlier, the middle beat of the browser game was picked at random, so it could ignore the choice the player just made and feel disconnected. Now each choice option maps to its own consequence beat, in the browser game and in `data/stories.json`, and endings pay off the path taken. Continuations are written as modular episodes in the same world with the same cast, so they form a sensible story even when a different path rearranges them.
 
 ## Roadmap - ideas, not promises
 

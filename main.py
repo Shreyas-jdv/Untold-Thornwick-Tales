@@ -14,13 +14,17 @@ point (Flask is only for story_engine/server.py).
 from story_engine.generator import generate_ending, generate_next_beat, generate_opening
 from story_engine.choices import get_choices
 
-GENRES = ["Sci-Fi", "Fantasy", "Mystery", "Adventure"]
+GENRES = ["Sci-Fi", "Fantasy", "Mystery", "Adventure", "Castle Mystery", "Forbidden Forest", "Potions & Charms", "Tournament Trials"]
 TONES = ["Hopeful", "Dark", "Funny", "Epic"]
 DEFAULT_SETTINGS = {
     "Sci-Fi": "A drifting space station",
     "Fantasy": "A drowned royal library",
     "Mystery": "A locked lighthouse in a storm",
     "Adventure": "A map with one island too many",
+    "Castle Mystery": "Thornwick Castle, by the moving staircase",
+    "Forbidden Forest": "The edge of the Forbidden Forest",
+    "Potions & Charms": "The dungeon potions classroom, after hours",
+    "Tournament Trials": "The great hall at breakfast",
 }
 TOTAL_BEATS = 5
 
