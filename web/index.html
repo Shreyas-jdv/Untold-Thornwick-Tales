@@ -13,9 +13,9 @@
   .hero{position:relative;border-radius:16px;overflow:hidden;padding:20px 20px 18px;margin-bottom:20px;isolation:isolate;background:#0b0919;border:1px solid rgba(212,169,78,.35)}
   .hero::before{content:"";position:absolute;inset:0;background:url("/web/assets/castle-hero.webp") center 32%/cover no-repeat;filter:blur(10px) brightness(.5) saturate(.95);transform:scale(1.12);z-index:-2}
   .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,4,15,.40),rgba(5,4,15,.80));z-index:-1}
-  .hero h1{text-shadow:0 2px 14px rgba(0,0,0,.9)}
+  p.intro{color:#c2ab8a;max-width:640px;text-align:justify;margin-left:auto;margin-right:auto}
+  .hero h1,.hero p.intro{text-shadow:0 2px 14px rgba(0,0,0,.9)}
   .shelfimg{display:block;width:100%;height:auto;border-radius:12px;margin-bottom:18px}
-  .shelfnote{color:#c2ab8a;font-size:.85rem;line-height:1.5;margin:8px 2px 0}
   .herophoto{margin:14px 0 2px;border-radius:12px;overflow:hidden;border:1px solid rgba(212,169,78,.45)}
   .herophoto img{display:block;width:100%;height:auto}
   .demo{position:relative;margin-top:20px;border-radius:16px;overflow:hidden;padding:18px;isolation:isolate;background:#0b0919;border:1px solid rgba(212,169,78,.3)}
@@ -68,13 +68,13 @@
 <header class="hero">
 <img class="shelfimg" src="/web/assets/bookshelf.webp" alt="" aria-hidden="true"/>
 <h1>Untold <em>Thornwick Tales</em></h1>
+<p class="intro">Push open the castle doors - this is a Harry Potter What If storytelling game. Pull a spellbook off the shelf, name your hero, pick one of eight openings (one for each film, from the cupboard under the stairs to the final battle) and one of twelve moods of telling, and choose at every turning page. Two shelves live here: the Wizarding School tales of Thornwick Castle first - one shared world, one cast - and the Classic Tales beside them, all on a choice-to-consequence engine, so every chapter follows from the choice you just made. This page is served by the project's own server - no separate install, no model download.</p>
 <figure class="herophoto"><img src="/web/assets/spellbook.webp" alt="An open spellbook with glowing golden runes and a painted castle on its pages, a wooden wand resting across it giving off golden sparks, with a brass key beside it on a dark castle desk"/></figure>
 </header>
 <div class="grid">
   <div class="shelfcell">
     <label class="shelflabel">Pull one off the shelf</label>
     <div class="gbooks" id="genres"></div>
-    <p class="shelfnote">Book One, the emerald letter. Book Two, the flying car. Book Three, the escaped prisoner. Book Four, the tournament. Book Five, the secret order. Book Six, the potions book. Book Seven, the hunt and the final battle. Every book opens a different Thornwick tale.</p>
   </div>
   <div>
     <label for="hero">Hero name</label>
