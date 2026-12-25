@@ -11,6 +11,10 @@
   h1{font-family:Georgia,serif;line-height:1.12;letter-spacing:.01em;font-size:2rem;margin:10px 0 6px;color:#f7ecd4}
   h1 em{color:var(--gold)}
   p.intro{color:#c2ab8a;max-width:640px}
+  .hero{position:relative;border-radius:16px;overflow:hidden;padding:20px 20px 18px;margin-bottom:20px;isolation:isolate;background:#0b0919;border:1px solid rgba(212,169,78,.35)}
+  .hero::before{content:"";position:absolute;inset:0;background:url("/web/assets/castle-hero.webp") center 32%/cover no-repeat;filter:blur(10px) brightness(.5) saturate(.95);transform:scale(1.12);z-index:-2}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,4,15,.40),rgba(5,4,15,.80));z-index:-1}
+  .hero h1,.hero p.intro{text-shadow:0 2px 14px rgba(0,0,0,.9)}
   .shelf{padding:12px 14px 0;border-radius:12px 12px 0 0;background:rgba(0,0,0,.3);overflow:hidden;margin-bottom:18px}
   .spines{display:flex;align-items:flex-end;gap:3px;height:74px}
   .spine{flex:1;border-radius:3px 3px 0 0;box-shadow:inset -3px 0 5px rgba(0,0,0,.45),inset 3px 0 4px rgba(255,235,190,.14)}
@@ -50,11 +54,13 @@
 </style>
 </head>
 <body>
+<header class="hero">
 <div class="shelf" aria-hidden="true"><div class="spines">
 <span class="spine" style="height:88%;background:#7a2e22"></span><span class="spine" style="height:97%;background:#274d3d"></span><span class="spine" style="height:82%;background:#8a6420"></span><span class="spine" style="height:100%;background:#31456b"></span><span class="spine" style="height:90%;background:#5d2a4a"></span><span class="spine" style="height:78%;background:#96651f"></span><span class="spine" style="height:95%;background:#6e2f57"></span><span class="spine" style="height:85%;background:#1d5a68"></span><span class="spine" style="height:99%;background:#822020"></span><span class="spine" style="height:80%;background:#3f5a2a"></span><span class="spine" style="height:92%;background:#7a4a1e"></span><span class="spine" style="height:87%;background:#4a3620"></span>
 </div><div class="shelfboard"></div></div>
 <h1>Untold <em>Thornwick Tales</em></h1>
 <p class="intro">Push open the castle doors - this is a Harry Potter What If storytelling game. Pull a spellbook off the shelf, name your hero, pick one of eight openings (one for each film, from the cupboard under the stairs to the final battle) and one of twelve moods of telling, and choose at every turning page. Two shelves live here: the Wizarding School tales of Thornwick Castle first - one shared world, one cast - and the Classic Tales beside them, all on a choice-to-consequence engine, so every chapter follows from the choice you just made. This page is served by the project's own server - no separate install, no model download.</p>
+</header>
 <div class="grid">
   <div>
     <label>Pull a book off the shelf</label>
