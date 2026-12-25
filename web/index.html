@@ -40,7 +40,9 @@
   .gbook[data-g="Tournament Trials"]{background:linear-gradient(90deg,#6e1423,#9e2b25)}
   .gbook[aria-pressed="true"]{transform:translateY(6px);box-shadow:inset -4px 0 7px rgba(0,0,0,.5),0 0 0 2px var(--gold),0 0 18px rgba(212,169,78,.5)}
   .gboard{height:12px;border-radius:3px;background:linear-gradient(180deg,#7a5227,#4a2f16 55%,#33200e);margin:0 2px}
-  button.go{background:linear-gradient(180deg,#c97a24,#a3540f);color:#fff7e8;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}
+  .btnrow{display:flex;gap:10px;align-items:stretch;margin:14px 0}
+  .btnrow button{flex:1}
+  button.go{background:linear-gradient(180deg,#c97a24,#a3540f);color:#fff7e8;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;line-height:1.25}
   button.alt{background:#241812;color:#f0e4cd;border:1px solid #4a3520;border-radius:12px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer}
   .book{position:relative;background:linear-gradient(90deg,var(--parchment2),var(--parchment) 8%,var(--parchment) 46%,#d9c69c 50%,var(--parchment) 54%,var(--parchment) 92%,var(--parchment2));border-radius:8px 14px 14px 8px;padding:26px 34px 30px;color:var(--pageink);box-shadow:inset 0 0 30px rgba(120,84,30,.25),0 14px 30px rgba(0,0,0,.5);min-height:180px;font-size:1.1rem;line-height:1.75;column-count:2;column-gap:64px;text-align:justify;-webkit-hyphens:auto;hyphens:auto}
   .book::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:56px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,rgba(110,76,28,.15) 30%,rgba(96,64,22,.36) 50%,rgba(110,76,28,.15) 70%,transparent);pointer-events:none}
@@ -80,11 +82,11 @@
     <select id="setting"></select>
     <label for="tone">The mood of the telling</label>
     <select id="tone"><option>Hopeful</option><option>Mischievous</option><option>Cosy</option><option>Dark</option><option>Spine-Chilling</option><option>Funny</option><option>Whimsical</option><option>Mysterious</option><option>Epic</option><option>Grim</option><option>Heartbreaking</option><option>Triumphant</option></select>
-    <p>
-      <button class="go" id="begin">Open the spellbook</button>
+    <div class="btnrow">
+      <button class="go" id="begin">Open<br/>the spellbook</button>
       <button class="alt" id="restart">Start over</button>
       <button class="alt" id="download">Keep my story</button>
-    </p>
+    </div>
     <div class="progressline" aria-hidden="true"><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span><span class="seg"></span></div>
     <p id="status">No tale opened yet.</p>
   </div>
