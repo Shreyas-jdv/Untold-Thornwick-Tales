@@ -1,5 +1,7 @@
 # Untold Thornwick Tales
 
+![Thornwick Castle by the lake under a full moon - the Untold Thornwick Tales poster](web/assets/castle-poster.webp)
+
 Interactive Storytelling Engine
 
 **Live demo:** https://untold-thornwick-tales.vercel.app - try it in the browser, no install needed.
